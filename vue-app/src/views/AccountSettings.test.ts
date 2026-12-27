@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createApp } from "vue";
+import { createApp, nextTick } from "vue";
 import {
   _ButtonComponent as Button,
   _CardComponent as Card,
@@ -49,7 +49,10 @@ const baseLocalUser = {
   totp_2fa_enabled: false,
 };
 
-function settingsData(preference?: string) {
+function settingsData(
+  preference?: string,
+  localUserOverrides: Record<string, unknown> = {},
+) {
   return {
     myUser: {
       local_user_view: {
@@ -58,6 +61,7 @@ function settingsData(preference?: string) {
           ...(preference
             ? { community_invitation_preference: preference }
             : {}),
+          ...localUserOverrides,
         },
         person: {
           id: 4,
@@ -82,7 +86,10 @@ function settingsData(preference?: string) {
   };
 }
 
-async function mountSettings(preference?: string) {
+async function mountSettings(
+  preference?: string,
+  localUserOverrides: Record<string, unknown> = {},
+) {
   const settings = vi
     .spyOn(lemmyApi, "saveUserSettings")
     .mockResolvedValue(success({}));
@@ -96,7 +103,7 @@ async function mountSettings(preference?: string) {
       },
     }),
   );
-  const data = settingsData(preference);
+  const data = settingsData(preference, localUserOverrides);
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -184,6 +191,60 @@ describe("account settings", () => {
       ),
     );
 
+    app.unmount();
+    router.options.history.destroy();
+  });
+
+  it("changes email through the dedicated endpoint with password and 2FA code", async () => {
+    const changeEmail = vi
+      .spyOn(lemmyApi, "changeEmail")
+      .mockResolvedValue(success({}));
+    const { host, app, router } = await mountSettings(undefined, {
+      email: "old@example.test",
+      totp_2fa_enabled: true,
+    });
+    const emailCard = Array.from(host.querySelectorAll(".settings-card")).find(
+      card => card.textContent?.includes("Email"),
+    );
+    expect(emailCard).toBeDefined();
+    const emailInput = emailCard?.querySelector<HTMLInputElement>(
+      'input[aria-label="Email"]',
+    );
+    const passwordInput = emailCard?.querySelector<HTMLInputElement>(
+      'input[aria-label="Current password"]:not([tabindex="-1"])',
+    );
+    const totpInput = emailCard?.querySelector<HTMLInputElement>(
+      'input[aria-label="Authenticator code"]',
+    );
+    if (emailInput && passwordInput && totpInput) {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(emailInput, "new@example.test");
+      emailInput.dispatchEvent(new Event("input", { bubbles: true }));
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(passwordInput, "current-password");
+      passwordInput.dispatchEvent(new Event("input", { bubbles: true }));
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(totpInput, "654321");
+      totpInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    await nextTick();
+    const updateButton = Array.from(
+      emailCard?.querySelectorAll("button") ?? [],
+    ).find(button => button.textContent?.trim() === "Update");
+    updateButton?.click();
+    await vi.waitFor(() =>
+      expect(changeEmail).toHaveBeenCalledWith({
+        old_password: "current-password",
+        email: "new@example.test",
+        totp_2fa_token: "654321",
+      }),
+    );
     app.unmount();
     router.options.history.destroy();
   });

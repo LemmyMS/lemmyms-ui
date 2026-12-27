@@ -111,9 +111,6 @@
             }}<var-input v-model="form.display_name" maxlength="200"
           /></label>
           <label
-            >{{ t("email") }}<var-input v-model="form.email" type="email"
-          /></label>
-          <label
             >{{ t("matrix_user_id", { defaultValue: "Matrix user ID" })
             }}<var-input v-model="form.matrix_user_id"
           /></label>
@@ -256,6 +253,44 @@
 
     <div v-show="activeTab === 'security'" class="settings-tab-panel">
       <SpacedVarCard class="settings-card">
+        <template #title>{{ t("email") }}</template>
+        <div class="form-grid">
+          <label
+            >{{ t("email")
+            }}<var-input v-model="email" type="email" :aria-label="t('email')"
+          /></label>
+          <label
+            >{{ t("current_password", { defaultValue: "Current password" })
+            }}<var-input
+              v-model="emailPassword"
+              type="password"
+              :aria-label="
+                t('current_password', { defaultValue: 'Current password' })
+              "
+              autocomplete="current-password"
+          /></label>
+          <label v-if="emailTotpEnabled"
+            >{{ t("totp_2fa_token", { defaultValue: "Authenticator code" })
+            }}<var-input
+              v-model="emailTotpToken"
+              :hint="false"
+              :aria-label="
+                t('totp_2fa_token', { defaultValue: 'Authenticator code' })
+              "
+              autocomplete="one-time-code"
+          /></label>
+        </div>
+        <div class="actions">
+          <var-button
+            type="default"
+            :disabled="busy || (emailTotpEnabled && !emailTotpToken.trim())"
+            @click="changeEmail"
+          >
+            {{ t("update", { defaultValue: "Update" }) }}
+          </var-button>
+        </div>
+      </SpacedVarCard>
+      <SpacedVarCard class="settings-card">
         <template #title>{{
           t("change_password", { defaultValue: "Change password" })
         }}</template>
@@ -380,8 +415,14 @@ const error = ref("");
 const notice = ref("");
 const availableThemes = ref<string[]>(legacyThemeNames);
 const oldPassword = ref("");
+const email = ref("");
+const emailPassword = ref("");
+const emailTotpToken = ref("");
 const newPassword = ref("");
 const newPasswordVerify = ref("");
+const emailTotpEnabled = computed(
+  () => myUser.value?.local_user_view.local_user.totp_2fa_enabled === true,
+);
 const initials = computed(() =>
   (
     myUser.value?.local_user_view.person.display_name ||
@@ -414,9 +455,9 @@ watch(
     const user = value?.myUser.local_user_view.local_user;
     const person = value?.myUser.local_user_view.person;
     if (!user || !person) return;
+    email.value = user.email ?? "";
     Object.assign(form, {
       display_name: person.display_name ?? "",
-      email: user.email ?? "",
       matrix_user_id: person.matrix_user_id ?? "",
       bio: person.bio ?? "",
       theme: user.theme,
@@ -685,6 +726,34 @@ async function removeBanner() {
       cause instanceof Error
         ? cause.message
         : t("action_failed", { defaultValue: "Unable to remove banner." });
+  } finally {
+    busy.value = false;
+  }
+}
+
+async function changeEmail() {
+  busy.value = true;
+  error.value = "";
+  notice.value = "";
+  try {
+    const result = await lemmyApi.changeEmail({
+      old_password: emailPassword.value,
+      email: email.value.trim(),
+      ...(emailTotpEnabled.value
+        ? { totp_2fa_token: emailTotpToken.value.trim() }
+        : {}),
+    });
+    if (result.state !== "success") throw requestError(result);
+    updateCurrentUserSettings({ email: email.value.trim() || undefined });
+    emailPassword.value = "";
+    emailTotpToken.value = "";
+    void reloadCurrentRoute(router);
+    notice.value = t("saved", { defaultValue: "Settings saved." });
+  } catch (cause) {
+    error.value =
+      cause instanceof Error
+        ? cause.message
+        : t("action_failed", { defaultValue: "Unable to change email." });
   } finally {
     busy.value = false;
   }

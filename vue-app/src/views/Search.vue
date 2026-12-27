@@ -28,14 +28,24 @@
             <var-badge v-if="activeFilterCount" :value="activeFilterCount" />
           </var-button>
         </form>
-        <var-segmented-buttons
-          class="search-types"
-          :model-value="value('type', 'all')"
-          :options="types"
-          :checkmark="false"
-          size="small"
-          @update:model-value="updateValue('type', $event)"
-        />
+        <div class="search-toolbar__controls">
+          <var-segmented-buttons
+            class="search-types"
+            :model-value="value('type', 'all')"
+            :options="types"
+            :checkmark="false"
+            size="small"
+            @update:model-value="setType(String($event))"
+          />
+          <LocalizedSelect
+            class="search-toolbar__sort"
+            hide-label
+            :label="t('sort')"
+            :model-value="value('sort', 'relevance')"
+            :options="sortOptions"
+            @update:model-value="setSort(String($event))"
+          />
+        </div>
       </div>
     </template>
 
@@ -61,6 +71,11 @@
           :model-value="value('listingType', 'all')"
           :options="listingTypes"
           @update:model-value="updateValue('listingType', $event)"
+        />
+        <TimeRangeFilter
+          v-if="value('type', 'all') !== 'users'"
+          :model-value="value('time', '0days')"
+          @update:model-value="setTime(String($event))"
         />
         <div class="entity-filter">
           <label
@@ -264,13 +279,32 @@
         <template #title>{{
           t("search_tips", { defaultValue: "Search tips" })
         }}</template>
-        <p>
-          {{
-            t("search_prompt", {
-              defaultValue: "Enter a term or a remote Lemmy URL to search.",
-            })
-          }}
-        </p>
+        <ul class="rail-link-list">
+          <li>
+            {{
+              t("search_tip_matching", {
+                defaultValue:
+                  "Search matches whole words. Every word must appear, in any order. Chinese, Japanese, and Korean text is split into words, and letter case and full-width characters are ignored.",
+              })
+            }}
+          </li>
+          <li>
+            {{
+              t("search_tip_ranking", {
+                defaultValue:
+                  "Results are ordered by relevance by default, with title matches above body matches. Choose another order from the sort menu.",
+              })
+            }}
+          </li>
+          <li>
+            {{
+              t("search_tip_url", {
+                defaultValue:
+                  "Paste a remote Lemmy link to open it directly. The URL-only filter matches the exact post URL.",
+              })
+            }}
+          </li>
+        </ul>
       </SpacedVarCard>
       <SpacedVarCard>
         <template #title>{{
@@ -314,11 +348,13 @@ import PageHeader from "../components/layout/PageHeader.vue";
 import LocalizedSelect from "../components/LocalizedSelect.vue";
 import PostFeed from "../components/PostFeed.vue";
 import SpacedVarCard from "../components/SpacedVarCard.vue";
+import TimeRangeFilter from "../components/TimeRangeFilter.vue";
 import { useLocalization } from "../composables/useLocalization";
 import { useRouteData } from "../composables/useRouteData";
 import { navigationPending } from "../router";
 import { lemmyApi, requestError } from "../services/api";
 import { objectPath } from "../services/objectPath";
+import { searchSortsForType } from "../services/search";
 
 type SearchData = {
   searchTerm: string;
@@ -411,11 +447,19 @@ const listingTypes = ["all", "local", "subscribed"].map(value => ({
   label: t(value, { defaultValue: value }),
   value,
 }));
+const sortOptions = computed(() =>
+  searchSortsForType(value("type", "all")).map(sort => ({
+    value: sort,
+    label: t(sort, { defaultValue: sort }),
+  })),
+);
 const activeFilterCount = computed(() => {
   let count = 0;
   if (value("listingType", "all") !== "all") count++;
   if (value("communityId", "")) count++;
   if (value("creatorId", "")) count++;
+  if (value("type", "all") !== "users" && value("time", "0days") !== "0days")
+    count++;
   if (value("titleOnly", "false") === "true") count++;
   if (value("postUrlOnly", "false") === "true") count++;
   return count;
@@ -457,6 +501,20 @@ function updateValue(
 ) {
   if (typeof next === "string" || typeof next === "number")
     void updateQuery({ [key]: next === "" ? undefined : String(next) });
+}
+function setType(next: string) {
+  const currentSort = value("sort", "relevance");
+  const supported = searchSortsForType(next).some(sort => sort === currentSort);
+  void updateQuery({
+    type: next,
+    ...(supported ? {} : { sort: undefined }),
+  });
+}
+function setSort(next: string) {
+  void updateQuery({ sort: next === "relevance" ? undefined : next });
+}
+function setTime(next: string) {
+  void updateQuery({ time: next === "0days" ? undefined : next });
 }
 async function findCommunities() {
   searchingCommunity.value = true;
@@ -521,7 +579,24 @@ function submit() {
   flex: 1 1 20rem;
   min-width: 0;
 }
+.search-toolbar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
 .search-types {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.search-toolbar__sort {
+  flex: 0 0 auto;
+  min-width: 0;
   max-width: 100%;
 }
 .search-filters {
@@ -590,6 +665,9 @@ function submit() {
 }
 @media (max-width: 47.999rem) {
   .search-form__input {
+    flex-basis: 100%;
+  }
+  .search-toolbar__sort {
     flex-basis: 100%;
   }
 }

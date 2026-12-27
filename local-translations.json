@@ -128,7 +128,11 @@
     "admin_ban_community": "Ban community",
     "save": "Save",
     "cancel": "Cancel",
-    "all": "All"
+    "all": "All",
+    "relevance": "Relevance",
+    "search_tip_matching": "Search matches whole words. Every word must appear, in any order. Chinese, Japanese, and Korean text is split into words, and letter case and full-width characters are ignored.",
+    "search_tip_ranking": "Results are ordered by relevance by default, with title matches above body matches. Choose another order from the sort menu.",
+    "search_tip_url": "Paste a remote Lemmy link to open it directly. The URL-only filter matches the exact post URL."
   },
   "zh": {
     "search_all_site_users": "搜索全站用户",
@@ -259,7 +263,11 @@
     "admin_ban_community": "封禁社区",
     "save": "保存",
     "cancel": "取消",
-    "all": "全部"
+    "all": "全部",
+    "relevance": "相关度",
+    "search_tip_matching": "搜索匹配完整词语，所有词语都必须出现，顺序不限。中文、日文和韩文会按词切分，字母大小写和全角半角会被忽略。",
+    "search_tip_ranking": "结果默认按相关度排序，标题匹配排在正文匹配之前。可以在排序菜单中选择其他顺序。",
+    "search_tip_url": "粘贴远程 Lemmy 链接可打开对应内容。“仅匹配帖子网址”会按帖子网址精确匹配。"
   },
   "zh_Hant": {
     "community_policy": "社群策略",
@@ -377,183 +385,423 @@
     "admin_ban_community": "封禁社群",
     "save": "儲存",
     "cancel": "取消",
-    "all": "全部"
+    "all": "全部",
+    "relevance": "相關度",
+    "search_tip_matching": "搜尋比對完整詞語，所有詞語都必須出現，順序不限。中文、日文和韓文會按詞切分，字母大小寫和全形半形會被忽略。",
+    "search_tip_ranking": "結果預設按相關度排序，標題比對排在內文比對之前。可以在排序選單中選擇其他順序。",
+    "search_tip_url": "貼上遠端 Lemmy 連結可開啟對應內容。「僅比對貼文網址」會依貼文網址精確比對。"
   },
   "ar": {
-    "no_registration_application": "هذا المستخدم ليس لديه طلب تسجيل."
+    "no_registration_application": "هذا المستخدم ليس لديه طلب تسجيل.",
+    "relevance": "الصلة",
+    "search_tip_matching": "يبحث البحث عن كلمات كاملة. يجب أن تظهر كل الكلمات بأي ترتيب. تُقسَّم النصوص الصينية واليابانية والكورية إلى كلمات، وتُتجاهل حالة الأحرف والعرض الكامل.",
+    "search_tip_ranking": "تُرتَّب النتائج حسب الصلة افتراضيًا، مع تقديم تطابق العنوان على تطابق النص. اختر ترتيبًا آخر من قائمة الترتيب.",
+    "search_tip_url": "الصق رابط Lemmy بعيدًا لفتحه مباشرة. يطابق عامل تصفية عنوان URL فقط عنوان URL الدقيق للمنشور."
   },
   "as": {
-    "no_registration_application": "এই ব্যৱহাৰকাৰীৰ কোনো পঞ্জীয়ন আবেদন নাই।"
+    "no_registration_application": "এই ব্যৱহাৰকাৰীৰ কোনো পঞ্জীয়ন আবেদন নাই।",
+    "relevance": "প্ৰাসংগিকতা",
+    "search_tip_matching": "সন্ধানে সম্পূৰ্ণ শব্দ মিলায়। প্ৰতিটো শব্দ যিকোনো ক্ৰমত থাকিব লাগে। চীনা, জাপানী আৰু কোৰিয়ান লিপি শব্দত বিভক্ত হয়, আৰু আখৰৰ কেছ আৰু পূৰ্ণপ্ৰস্থ অক্ষৰক নেওচা দিয়া হয়।",
+    "search_tip_ranking": "ফলাফলসমূহ ডিফল্টভাৱে প্ৰাসংগিকতাৰ ভিত্তিত সজ্জিত, শিৰোনামৰ মিল মূল অংশৰ মিলতকৈ ওপৰত। সজ্জা মেনুৰ পৰা অন্য ক্ৰম বাছনি কৰক।",
+    "search_tip_url": "দূৰৱৰ্তী Lemmy সংযোগ পোস্ট কৰি পোনে পোনে খোলক। কেৱল URL ফিল্টাৰে পোস্টৰ সঠিক URL মিলায়।"
   },
   "bg": {
-    "no_registration_application": "Този потребител няма кандидатура за регистрация."
+    "no_registration_application": "Този потребител няма кандидатура за регистрация.",
+    "relevance": "Съответствие",
+    "search_tip_matching": "Търсенето съвпада с цели думи. Всяка дума трябва да присъства в произволен ред. Китайският, японският и корейският текст се разделят на думи, а главните и малките букви и пълната ширина се игнорират.",
+    "search_tip_ranking": "Резултатите се сортират по съответствие по подразбиране, като съвпаденията в заглавието са над тези в съдържанието. Изберете друг ред от менюто за сортиране.",
+    "search_tip_url": "Поставете отдалечен Lemmy адрес, за да го отворите директно. Филтърът само за URL съвпада с точния URL на публикацията."
   },
   "bn": {
-    "no_registration_application": "এই ব্যবহারকারীর কোনো নিবন্ধন আবেদন নেই।"
+    "no_registration_application": "এই ব্যবহারকারীর কোনো নিবন্ধন আবেদন নেই।",
+    "relevance": "প্রাসঙ্গিকতা",
+    "search_tip_matching": "অনুসন্ধান সম্পূর্ণ শব্দ মেলায়। প্রতিটি শব্দ যেকোনো ক্রমে উপস্থিত থাকতে হবে। চীনা, জাপানি ও কোরীয় লেখা শব্দে বিভক্ত হয়, এবং অক্ষরের বড়/ছোট হাত ও পূর্ণপ্রস্থ অক্ষর উপেক্ষা করা হয়।",
+    "search_tip_ranking": "ফলাফল ডিফল্টভাবে প্রাসঙ্গিকতার ভিত্তিতে সাজানো থাকে, শিরোনামের মিল মূল অংশের মিলের চেয়ে উপরে। সাজানোর মেনু থেকে অন্য ক্রম বেছে নিন।",
+    "search_tip_url": "দূরবর্তী Lemmy লিংক পেস্ট করে সরাসরি খুলুন। URL-only ফিল্টার পোস্টের সঠিক URL মেলায়।"
   },
   "br": {
-    "no_registration_application": "N'eus ket a c'houlenn enskrivadur gant an implijer-mañ."
+    "no_registration_application": "N'eus ket a c'houlenn enskrivadur gant an implijer-mañ.",
+    "relevance": "Pertiaouriezh",
+    "search_tip_matching": "Ar c'hlask a glot gant gerioù a-bezh. Ret eo d'an holl c'herioù bezañ, e forzh pe urzh. Rannet e vez ar skrid sinaek, japanek ha korean e gerioù, ha lezian a reer pennlizherenn-vihan ha ledander leun.",
+    "search_tip_ranking": "Urzhiet e vez an disoc'hoù dre bertiaouriezh dre ziouer, gant ar glotadennoù titl a-us ar glotadennoù korf. Dibabit un urzh all diwar ar menu urzhiañ.",
+    "search_tip_url": "Pegit ul liamm Lemmy a-bell evit e zigeriñ war-eeun. Ar sil URL hepken a glot gant URL rik ar postadenn."
   },
   "bs": {
-    "no_registration_application": "Ovaj korisnik nema prijavu za registraciju."
+    "no_registration_application": "Ovaj korisnik nema prijavu za registraciju.",
+    "relevance": "Relevantnost",
+    "search_tip_matching": "Pretraga pogađa cijele riječi. Svaka riječ mora biti prisutna, u bilo kojem redoslijedu. Kineski, japanski i korejski tekst se dijeli na riječi, a velika i mala slova i puna širina se zanemaruju.",
+    "search_tip_ranking": "Rezultati su po defaultu poredani po relevantnosti, s poklapanjima naslova iznad poklapanja sadržaja. Odaberite drugi redoslijed iz menija za sortiranje.",
+    "search_tip_url": "Zalijepite udaljeni Lemmy link da ga otvorite direktno. Filter samo za URL odgovara tačnom URL-u objave."
   },
   "ca": {
-    "no_registration_application": "Aquest usuari no té cap sol·licitud de registre."
+    "no_registration_application": "Aquest usuari no té cap sol·licitud de registre.",
+    "relevance": "Rellevància",
+    "search_tip_matching": "La cerca coincideix amb paraules senceres. Totes les paraules han d'aparèixer, en qualsevol ordre. El text xinès, japonès i coreà es divideix en paraules, i s'ignoren les majúscules i minúscules i l'amplada completa.",
+    "search_tip_ranking": "Els resultats estan ordenats per rellevància per defecte, amb les coincidències al títol per sobre de les del cos. Trieu un altre ordre al menú d'ordenació.",
+    "search_tip_url": "Enganxeu un enllaç remot de Lemmy per obrir-lo directament. El filtre només d'URL coincideix amb l'URL exacta de la publicació."
   },
   "cs": {
-    "no_registration_application": "Tento uživatel nemá žádost o registraci."
+    "no_registration_application": "Tento uživatel nemá žádost o registraci.",
+    "relevance": "Relevance",
+    "search_tip_matching": "Vyhledávání odpovídá celým slovům. Každé slovo musí být přítomno, v libovolném pořadí. Čínský, japonský a korejský text se dělí na slova a ignoruje se velikost písmen a plná šířka.",
+    "search_tip_ranking": "Výsledky jsou ve výchozím nastavení řazeny podle relevance, shody v názvu jsou nad shodami v obsahu. Jiné pořadí vyberte v nabídce řazení.",
+    "search_tip_url": "Vložte vzdálený odkaz Lemmy a otevřete jej přímo. Filtr pouze URL odpovídá přesné URL příspěvku."
   },
   "cy": {
-    "no_registration_application": "Nid oes gan y defnyddiwr hwn gais cofrestru."
+    "no_registration_application": "Nid oes gan y defnyddiwr hwn gais cofrestru.",
+    "relevance": "Perthnasedd",
+    "search_tip_matching": "Mae'r chwilio yn cyfateb geiriau cyfan. Rhaid i bob gair fod yn bresennol, mewn unrhyw drefn. Mae testun Tsieineaidd, Japaneaidd a Chorëaidd yn cael ei rannu'n eiriau, ac anwybyddir priflythrennau a lled llawn.",
+    "search_tip_ranking": "Mae'r canlyniadau'n cael eu trefnu yn ôl perthnasedd yn ddiofyn, gyda chyfatebiadau teitl uwchlaw cyfatebiadau corff. Dewiswch drefn arall o'r ddewislen didoli.",
+    "search_tip_url": "Gludwch ddolen Lemmy bell i'w hagor yn syth. Mae'r hidlydd URL yn unig yn cyfateb union URL y post."
   },
   "da": {
-    "no_registration_application": "Denne bruger har ingen oprettelsesansøgning."
+    "no_registration_application": "Denne bruger har ingen oprettelsesansøgning.",
+    "relevance": "Relevans",
+    "search_tip_matching": "Søgningen matcher hele ord. Hvert ord skal være til stede, i vilkårlig rækkefølge. Kinesisk, japansk og koreansk tekst opdeles i ord, og der ses bort fra store og små bogstaver og fuld bredde.",
+    "search_tip_ranking": "Resultaterne sorteres efter relevans som standard, med titelmatch over indholdsmatch. Vælg en anden rækkefølge i sorteringsmenuen.",
+    "search_tip_url": "Indsæt et eksternt Lemmy-link for at åbne det direkte. Kun-URL-filteret matcher den præcise URL for indlægget."
   },
   "de": {
-    "no_registration_application": "Dieser Benutzer hat keinen Registrierungsantrag."
+    "no_registration_application": "Dieser Benutzer hat keinen Registrierungsantrag.",
+    "relevance": "Relevanz",
+    "search_tip_matching": "Die Suche findet ganze Wörter. Jedes Wort muss vorkommen, in beliebiger Reihenfolge. Chinesischer, japanischer und koreanischer Text wird in Wörter zerlegt, Groß- und Kleinschreibung sowie volle Breite werden ignoriert.",
+    "search_tip_ranking": "Ergebnisse werden standardmäßig nach Relevanz sortiert, Treffer im Titel stehen über Treffern im Text. Wähle eine andere Reihenfolge im Sortiermenü.",
+    "search_tip_url": "Füge einen entfernten Lemmy-Link ein, um ihn direkt zu öffnen. Der Nur-URL-Filter gleicht die genaue Beitrags-URL ab."
   },
   "el": {
-    "no_registration_application": "Αυτός ο χρήστης δεν έχει αίτηση εγγραφής."
+    "no_registration_application": "Αυτός ο χρήστης δεν έχει αίτηση εγγραφής.",
+    "relevance": "Συνάφεια",
+    "search_tip_matching": "Η αναζήτηση ταιριάζει ολόκληρες λέξεις. Κάθε λέξη πρέπει να υπάρχει, με οποιαδήποτε σειρά. Το κινεζικό, ιαπωνικό και κορεατικό κείμενο χωρίζεται σε λέξεις, και αγνοούνται η πεζότητα/κεφαλαία και το πλήρες πλάτος.",
+    "search_tip_ranking": "Τα αποτελέσματα ταξινομούνται κατά συνάφεια από προεπιλογή, με τις αντιστοιχίες τίτλου πάνω από τις αντιστοιχίες σώματος. Επιλέξτε άλλη σειρά από το μενού ταξινόμησης.",
+    "search_tip_url": "Επικολλήστε έναν απομακρυσμένο σύνδεσμο Lemmy για να ανοίξει απευθείας. Το φίλτρο μόνο URL ταιριάζει με την ακριβή διεύθυνση URL της δημοσίευσης."
   },
   "eo": {
-    "no_registration_application": "Ĉi tiu uzanto ne havas aliĝpeton."
+    "no_registration_application": "Ĉi tiu uzanto ne havas aliĝpeton.",
+    "relevance": "Relevanco",
+    "search_tip_matching": "La serĉo kongruas kun tutaj vortoj. Ĉiu vorto devas aperi, laŭ ajna ordo. Ĉina, japana kaj korea teksto estas dividataj en vortojn, kaj uskleco kaj plenlarĝeco estas ignorataj.",
+    "search_tip_ranking": "Rezultoj estas ordigitaj laŭ relevanco defaŭlte, kun titolaj kongruoj super korpaj kongruoj. Elektu alian ordon el la ordiga menuo.",
+    "search_tip_url": "Algluu malproksiman Lemmy-ligilon por malfermi ĝin rekte. La nur-URLa filtrilo kongruas la precizan URL-on de la afiŝo."
   },
   "es": {
-    "no_registration_application": "Este usuario no tiene ninguna solicitud de registro."
+    "no_registration_application": "Este usuario no tiene ninguna solicitud de registro.",
+    "relevance": "Relevancia",
+    "search_tip_matching": "La búsqueda coincide con palabras completas. Todas las palabras deben aparecer, en cualquier orden. El texto chino, japonés y coreano se divide en palabras, y se ignoran las mayúsculas y la anchura completa.",
+    "search_tip_ranking": "Los resultados se ordenan por relevancia de forma predeterminada, con las coincidencias en el título por encima de las del cuerpo. Elige otro orden en el menú de ordenación.",
+    "search_tip_url": "Pega un enlace remoto de Lemmy para abrirlo directamente. El filtro solo de URL coincide con la URL exacta de la publicación."
   },
   "et": {
-    "no_registration_application": "Sellel kasutajal pole registreerumistaotlust."
+    "no_registration_application": "Sellel kasutajal pole registreerumistaotlust.",
+    "relevance": "Asjakohasus",
+    "search_tip_matching": "Otsing sobib terviklike sõnadega. Iga sõna peab esinema, ükskõik millises järjekorras. Hiina, jaapani ja korea tekst jaotatakse sõnadeks ning suurtähti ja täislaiust eiratakse.",
+    "search_tip_ranking": "Tulemused sorteeritakse vaikimisi asjakohasuse järgi, pealkirja vasted on sisuvastete kohal. Vali teine järjekord sorteerimismenüüst.",
+    "search_tip_url": "Kleebi kaugem Lemmy link, et see otse avada. Ainult URL-i filter sobib postituse täpse URL-iga."
   },
   "eu": {
-    "no_registration_application": "Erabiltzaile honek ez du erregistro-eskaerarik."
+    "no_registration_application": "Erabiltzaile honek ez du erregistro-eskaerarik.",
+    "relevance": "Garrantzia",
+    "search_tip_matching": "Bilaketak hitz osoak bat etortzen ditu. Hitz guztiak agertu behar dute, edozein ordenatan. Txinatar, japoniar eta korear testua hitzetan banatzen da, eta maiuskulak eta zabalera osoa ez dira kontuan hartzen.",
+    "search_tip_ranking": "Emaitzak garrantziaren arabera ordenatzen dira lehenespenez, izenburuko bat-etortzeak gorputzekoak baino gorago. Aukeratu beste ordena bat ordenazio-menuan.",
+    "search_tip_url": "Itsatsi urruneko Lemmy esteka bat zuzenean irekitzeko. URL soilik iragazkiak argitalpenaren URL zehatza bat etortzen du."
   },
   "fa": {
-    "no_registration_application": "این کاربر هیچ درخواست ثبت‌نامی ندارد."
+    "no_registration_application": "این کاربر هیچ درخواست ثبت‌نامی ندارد.",
+    "relevance": "ارتباط",
+    "search_tip_matching": "جستجو کلمات کامل را مطابقت می‌دهد. هر کلمه باید به هر ترتیبی ظاهر شود. متن چینی، ژاپنی و کره‌ای به کلمات تقسیم می‌شود و بزرگی حروف و عرض کامل نادیده گرفته می‌شوند.",
+    "search_tip_ranking": "نتایج به‌طور پیش‌فرض بر اساس ارتباط مرتب می‌شوند، با تطابق عنوان بالاتر از تطابق متن. ترتیب دیگری را از منوی مرتب‌سازی انتخاب کنید.",
+    "search_tip_url": "لینک Lemmy راه دور را بچسبانید تا مستقیماً باز شود. فیلتر فقط URL با URL دقیق نوشته مطابقت می‌کند."
   },
   "fi": {
-    "no_registration_application": "Tällä käyttäjällä ei ole jäsenyyshakemusta."
+    "no_registration_application": "Tällä käyttäjällä ei ole jäsenyyshakemusta.",
+    "relevance": "Osuvuus",
+    "search_tip_matching": "Haku täsmää kokonaisiin sanoihin. Jokaisen sanan on esiinnyttävä, missä tahansa järjestyksessä. Kiinan-, japanin- ja koreankielinen teksti jaetaan sanoiksi, ja kirjainkoko ja täysleveys jätetään huomiotta.",
+    "search_tip_ranking": "Tulokset järjestetään oletuksena osuvuuden mukaan, osumat otsikossa ennen osumia leipätekstissä. Valitse toinen järjestys lajittelavalikosta.",
+    "search_tip_url": "Liitä etäinen Lemmy-linkki avataksesi sen suoraan. Vain URL -suodatin täsmää julkaisun tarkan URL-osoitteen."
   },
   "fr": {
-    "no_registration_application": "Cet utilisateur n'a aucune demande d'inscription."
+    "no_registration_application": "Cet utilisateur n'a aucune demande d'inscription.",
+    "relevance": "Pertinence",
+    "search_tip_matching": "La recherche correspond à des mots entiers. Chaque mot doit apparaître, dans n'importe quel ordre. Le texte chinois, japonais et coréen est découpé en mots, et la casse ainsi que la largeur complète sont ignorées.",
+    "search_tip_ranking": "Les résultats sont triés par pertinence par défaut, avec les correspondances de titre avant celles du contenu. Choisissez un autre ordre dans le menu de tri.",
+    "search_tip_url": "Collez un lien Lemmy distant pour l'ouvrir directement. Le filtre URL uniquement correspond à l'URL exacte de la publication."
   },
   "ga": {
-    "no_registration_application": "Níl aon iarratas cláraithe ag an úsáideoir seo."
+    "no_registration_application": "Níl aon iarratas cláraithe ag an úsáideoir seo.",
+    "relevance": "Ábharthacht",
+    "search_tip_matching": "Meaitseálann an cuardach focail iomlána. Caithfidh gach focal a bheith i láthair, in aon ord. Roinntear téacs Síneach, Seapánach agus Cóiréach ina fhocail, agus déantar neamhaird de chás litreach agus de leithead iomlán.",
+    "search_tip_ranking": "Tá na torthaí curtha in eagar de réir ábharthachta de réir réamhshocraithe, le meaitseálacha teidil os cionn meaitseálacha coirp. Roghnaigh ord eile ón roghchlár sórtála.",
+    "search_tip_url": "Greamaigh nasc Lemmy cianda chun é a oscailt go díreach. Meaitseálann an scagaire URL amháin URL cruinn na postála."
   },
   "gl": {
-    "no_registration_application": "Este usuario non ten ningunha solicitude de rexistro."
+    "no_registration_application": "Este usuario non ten ningunha solicitude de rexistro.",
+    "relevance": "Relevancia",
+    "search_tip_matching": "A busca coincide con palabras completas. Todas as palabras deben aparecer, en calquera orde. O texto chinés, xaponés e coreano divídese en palabras, e ignóranse as maiúsculas e a anchura completa.",
+    "search_tip_ranking": "Os resultados ordénanse por relevancia por defecto, coas coincidencias no título por riba das do corpo. Escolle outra orde no menú de ordenación.",
+    "search_tip_url": "Pega unha ligazón remota de Lemmy para abrila directamente. O filtro só de URL coincide co URL exacto da publicación."
   },
   "got": {
-    "no_registration_application": "Nist bida gamēleinōs þis gabrukjins."
+    "no_registration_application": "Nist bida gamēleinōs þis gabrukjins.",
+    "relevance": "Wairþiþa",
+    "search_tip_matching": "Sokeins gameliþ hailans waurda. Alla waurda skulun wisan, in hvilamma ordra. Kineisk, Iapaneisk jah Korea bokos fralailjanda in waurda, jah mikilein jah fulllaid ni andnimanda.",
+    "search_tip_ranking": "Resultat sind bi wairþiþai ordina, titul-gameliþ ufar leik-gameliþ. Valjeis anþar ordr in ordra-menu.",
+    "search_tip_url": "Lagjais Lemmy-link fairra, ei ina franþ at lukais. URL-only seltu gameliþ þata raihto URL þis postis."
   },
   "he": {
-    "no_registration_application": "למשתמש זה אין בקשת רישום."
+    "no_registration_application": "למשתמש זה אין בקשת רישום.",
+    "relevance": "רלוונטיות",
+    "search_tip_matching": "החיפוש מתאים מילים שלמות. כל מילה חייבת להופיע, בכל סדר. טקסט סיני, יפני וקוריאני מפולח למילים, ומתעלמים מרישיות ומרוחב מלא.",
+    "search_tip_ranking": "התוצאות מסודרות לפי רלוונטיות כברירת מחדל, כאשר התאמות בכותרת מעל התאמות בגוף. בחר סדר אחר מתפריט המיון.",
+    "search_tip_url": "הדבק קישור Lemmy מרוחק כדי לפתוח אותו ישירות. מסנן כתובת URL בלבד מתאים את כתובת ה-URL המדויקת של הפוסט."
   },
   "hi": {
-    "no_registration_application": "इस उपयोगकर्ता के पास कोई पंजीकरण आवेदन नहीं है।"
+    "no_registration_application": "इस उपयोगकर्ता के पास कोई पंजीकरण आवेदन नहीं है।",
+    "relevance": "प्रासंगिकता",
+    "search_tip_matching": "खोज पूरे शब्दों से मेल खाती है। हर शब्द किसी भी क्रम में मौजूद होना चाहिए। चीनी, जापानी और कोरियाई पाठ को शब्दों में विभाजित किया जाता है, और अक्षर का केस तथा पूर्ण चौड़ाई अनदेखी की जाती है।",
+    "search_tip_ranking": "परिणाम डिफ़ॉल्ट रूप से प्रासंगिकता के अनुसार क्रमित होते हैं, शीर्षक मेल मुख्य भाग के मेल से ऊपर होते हैं। क्रम बदलने के लिए सॉर्ट मेनू से दूसरा क्रम चुनें।",
+    "search_tip_url": "किसी दूरस्थ Lemmy लिंक को सीधे खोलने के लिए चिपकाएँ। केवल-URL फ़िल्टर पोस्ट के सटीक URL से मेल खाता है।"
   },
   "hr": {
-    "no_registration_application": "Ovaj korisnik nema prijavu za registraciju."
+    "no_registration_application": "Ovaj korisnik nema prijavu za registraciju.",
+    "relevance": "Relevantnost",
+    "search_tip_matching": "Pretraga pogađa cijele riječi. Svaka riječ mora biti prisutna, u bilo kojem redoslijedu. Kineski, japanski i korejski tekst dijeli se na riječi, a velika i mala slova i puna širina se zanemaruju.",
+    "search_tip_ranking": "Rezultati su prema zadanim postavkama poredani po relevantnosti, s podudaranjima naslova iznad podudaranja sadržaja. Odaberite drugi redoslijed u izborniku sortiranja.",
+    "search_tip_url": "Zalijepite udaljenu Lemmy poveznicu za izravno otvaranje. Filtar samo URL odgovara točnom URL-u objave."
   },
   "hu": {
-    "no_registration_application": "Ennek a felhasználónak nincs regisztrációs jelentkezése."
+    "no_registration_application": "Ennek a felhasználónak nincs regisztrációs jelentkezése.",
+    "relevance": "Relevancia",
+    "search_tip_matching": "A keresés teljes szavakra illeszkedik. Minden szónak szerepelnie kell, tetszőleges sorrendben. A kínai, japán és koreai szöveg szavakra van bontva, a kis- és nagybetűket valamint a teljes szélességet figyelmen kívül hagyjuk.",
+    "search_tip_ranking": "Az eredmények alapértelmezés szerint relevancia szerint rendezettek, a címbeli egyezések a törzsszövegbeli egyezések felett vannak. Válasszon másik sorrendet a rendezési menüből.",
+    "search_tip_url": "Illesszen be egy távoli Lemmy hivatkozást a közvetlen megnyitáshoz. A csak URL szűrő a bejegyzés pontos URL-jére illeszkedik."
   },
   "hy": {
-    "no_registration_application": "Այս օգտատերը գրանցման հայտ չունի։"
+    "no_registration_application": "Այս օգտատերը գրանցման հայտ չունի։",
+    "relevance": "Համապատասխանություն",
+    "search_tip_matching": "Որոնումը համընկնում է ամբողջ բառերի հետ։ Յուրաքանչյուր բառ պետք է առկա լինի ցանկացած կարգով։ Չինարեն, ճապոներեն և կորեերեն տեքստը բաժանվում է բառերի, իսկ տառերի մեծատառությունը և լայնությունը անտեսվում են։",
+    "search_tip_ranking": "Արդյունքները լռելյայն դասավորված են ըստ համապատասխանության, վերնագրի համընկնումները մարմնի համընկնումներից վերև։ Ընտրեք այլ կարգավորում դասավորման ընտրացանկից։",
+    "search_tip_url": "Տեղադրեք հեռավոր Lemmy հղում՝ այն ուղղակիորեն բացելու համար։ Միայն URL զտիչը համընկնում է գրառման ճշգրիտ URL-ի հետ։"
   },
   "id": {
-    "no_registration_application": "Pengguna ini tidak memiliki aplikasi pendaftaran."
+    "no_registration_application": "Pengguna ini tidak memiliki aplikasi pendaftaran.",
+    "relevance": "Relevansi",
+    "search_tip_matching": "Pencarian mencocokkan kata utuh. Setiap kata harus muncul, dalam urutan apa pun. Teks Tionghoa, Jepang, dan Korea dipecah menjadi kata, dan huruf besar-kecil serta lebar penuh diabaikan.",
+    "search_tip_ranking": "Hasil diurutkan berdasarkan relevansi secara default, dengan kecocokan judul di atas kecocokan isi. Pilih urutan lain dari menu urutkan.",
+    "search_tip_url": "Tempel tautan Lemmy jarak jauh untuk membukanya langsung. Filter hanya-URL mencocokkan URL posting yang tepat."
   },
   "is": {
-    "no_registration_application": "Þessi notandi hefur enga skráningarumsókn."
+    "no_registration_application": "Þessi notandi hefur enga skráningarumsókn.",
+    "relevance": "Viðeigandi",
+    "search_tip_matching": "Leitin passar heil orð. Hvert orð verður að koma fyrir, í hvaða röð sem er. Kínverskur, japanskur og kóreskur texti er skipt í orð, og hástafir og full breidd eru hunsuð.",
+    "search_tip_ranking": "Niðurstöður raðast eftir viðeigandi eftir sjálfgefnu, með titlamisræmi ofar en textamisræmi. Veldu aðra röð í flokkunarvalmyndinni.",
+    "search_tip_url": "Límdu fjarlægan Lemmy hlekk til að opna hann beint. Síurnar aðeins URL passar nákvæmlega vefslóð færslunnar."
   },
   "it": {
-    "no_registration_application": "Questo utente non ha alcuna domanda di registrazione."
+    "no_registration_application": "Questo utente non ha alcuna domanda di registrazione.",
+    "relevance": "Rilevanza",
+    "search_tip_matching": "La ricerca corrisponde a parole intere. Ogni parola deve essere presente, in qualsiasi ordine. Il testo cinese, giapponese e coreano viene diviso in parole, e maiuscole/minuscole e larghezza piena vengono ignorate.",
+    "search_tip_ranking": "I risultati sono ordinati per rilevanza per impostazione predefinita, con le corrispondenze nel titolo sopra quelle nel corpo. Scegli un altro ordine dal menu di ordinamento.",
+    "search_tip_url": "Incolla un link Lemmy remoto per aprirlo direttamente. Il filtro solo URL corrisponde all'URL esatto del post."
   },
   "ja": {
-    "no_registration_application": "このユーザーには新規登録申し込みがありません。"
+    "no_registration_application": "このユーザーには新規登録申し込みがありません。",
+    "relevance": "関連度",
+    "search_tip_matching": "検索は単語全体に一致します。すべての単語が任意の順序で含まれている必要があります。中国語、日本語、韓国語のテキストは単語に分割され、大文字と小文字や全角は無視されます。",
+    "search_tip_ranking": "結果はデフォルトで関連度順に並び、タイトルの一致が本文の一致より上位になります。並び替えメニューから別の順序を選べます。",
+    "search_tip_url": "リモートの Lemmy リンクを貼り付けると直接開けます。URL のみのフィルターは投稿の正確な URL に一致します。"
   },
   "ka": {
-    "no_registration_application": "ამ მომხმარებელს რეგისტრაციის განაცხადი არ აქვს."
+    "no_registration_application": "ამ მომხმარებელს რეგისტრაციის განაცხადი არ აქვს.",
+    "relevance": "შესაბამისობა",
+    "search_tip_matching": "ძებნა ემთხვევა მთელ სიტყვებს. ყველა სიტყვა უნდა იყოს ნებისმიერი რიგით. ჩინური, იაპონური და კორეული ტექსტი იყოფა სიტყვებად, ხოლო ასოების რეგისტრი და სრული სიგანე უგულებელყოფილია.",
+    "search_tip_ranking": "შედეგები ნაგულისხმევად დალაგებულია შესაბამისობით, სათაურის დამთხვევები სხეულის დამთხვევებზე მაღლაა. აირჩიეთ სხვა რიგი დალაგების მენიუში.",
+    "search_tip_url": "ჩასვით დისტანციური Lemmy ბმული პირდაპირ გასახსნელად. მხოლოდ URL ფილტრი ემთხვევა პოსტის ზუსტ URL-ს."
   },
   "kk": {
-    "no_registration_application": "Бұл пайдаланушының тіркелу өтініші жоқ."
+    "no_registration_application": "Бұл пайдаланушының тіркелу өтініші жоқ.",
+    "relevance": "Сәйкестік",
+    "search_tip_matching": "Іздеу толық сөздермен сәйкеседі. Әр сөз кез келген ретпен кездесуі керек. Қытай, жапон және корей мәтіндері сөздерге бөлінеді, әріп регистрі мен толық ені ескерілмейді.",
+    "search_tip_ranking": "Нәтижелер әдепкі бойынша сәйкестік бойынша реттеледі, тақырып сәйкестіктері мәтін сәйкестіктерінен жоғары тұрады. Сұрыптау мәзірінен басқа ретті таңдаңыз.",
+    "search_tip_url": "Қашықтағы Lemmy сілтемесін қойып, оны тікелей ашыңыз. Тек URL сүзгісі жазбаның нақты URL мекенжайымен сәйкеседі."
   },
   "km": {
-    "no_registration_application": "អ្នកប្រើប្រាស់នេះមិនមានពាក្យសុំចុះឈ្មោះទេ។"
+    "no_registration_application": "អ្នកប្រើប្រាស់នេះមិនមានពាក្យសុំចុះឈ្មោះទេ។",
+    "relevance": "ភាពពាក់ព័ន្ធ",
+    "search_tip_matching": "ការស្វែងរកផ្គូផ្គងពាក្យពេញលេញ។ ពាក្យនីមួយៗត្រូវតែមាន ក្នុងលំដាប់ណាមួយ។ អត្ថបទចិន ជប៉ុន និងកូរ៉េត្រូវបានបែងចែកជាពាក្យ ហើយការសរសេរអក្សរធំតូច និងទទឹងពេញត្រូវបានមិនអើពើ។",
+    "search_tip_ranking": "លទ្ធផលត្រូវបានតម្រៀបតាមភាពពាក់ព័ន្ធតាមលំនាំដើម ដោយការផ្គូផ្គងចំណងជើងនៅលើការផ្គូផ្គងអត្ថបទ។ ជ្រើសរើសលំដាប់ផ្សេងទៀតពីម៉ឺនុយតម្រៀប។",
+    "search_tip_url": "បិទភ្ជាប់តំណ Lemmy ពីចម្ងាយដើម្បីបើកវាដោយផ្ទាល់។ តម្រង URL តែប៉ុណ្ណោះផ្គូផ្គង URL ពិតប្រាកដនៃការបង្ហោះ។"
   },
   "ko": {
-    "no_registration_application": "이 사용자에게는 등록 신청이 없습니다."
+    "no_registration_application": "이 사용자에게는 등록 신청이 없습니다.",
+    "relevance": "관련도",
+    "search_tip_matching": "검색은 단어 전체와 일치합니다. 모든 단어가 순서와 관계없이 포함되어야 합니다. 중국어, 일본어, 한국어 텍스트는 단어로 분리되며 대소문자와 전각은 무시됩니다.",
+    "search_tip_ranking": "결과는 기본적으로 관련도순으로 정렬되며 제목 일치가 본문 일치보다 위에 표시됩니다. 정렬 메뉴에서 다른 순서를 선택하세요.",
+    "search_tip_url": "원격 Lemmy 링크를 붙여넣으면 바로 열 수 있습니다. URL만 필터는 게시물의 정확한 URL과 일치합니다."
   },
   "lt": {
-    "no_registration_application": "Šis naudotojas neturi registracijos paraiškos."
+    "no_registration_application": "Šis naudotojas neturi registracijos paraiškos.",
+    "relevance": "Aktualumas",
+    "search_tip_matching": "Paieška atitinka ištisus žodžius. Kiekvienas žodis turi būti, bet kokia tvarka. Kinų, japonų ir korėjiečių tekstas skaidomas į žodžius, o didžiosios ir mažosios raidės bei pilnas plotis ignoruojami.",
+    "search_tip_ranking": "Rezultatai pagal numatytuosius nustatymus rikiuojami pagal aktualumą, pavadinimo atitikmenys aukščiau turinio atitikmenų. Pasirinkite kitą tvarką rūšiavimo meniu.",
+    "search_tip_url": "Įklijuokite nuotolinę Lemmy nuorodą, kad atidarytumėte ją tiesiogiai. Tik URL filtras atitinka tikslų įrašo URL."
   },
   "lv": {
-    "no_registration_application": "Šim lietotājam nav reģistrācijas pieteikuma."
+    "no_registration_application": "Šim lietotājam nav reģistrācijas pieteikuma.",
+    "relevance": "Atbilstība",
+    "search_tip_matching": "Meklēšana atbilst veseliem vārdiem. Katram vārdam jābūt, jebkurā secībā. Ķīniešu, japāņu un korejiešu teksts tiek sadalīts vārdos, un reģistrs un pilns platums tiek ignorēti.",
+    "search_tip_ranking": "Rezultāti pēc noklusējuma tiek kārtoti pēc atbilstības, virsraksta atbilstības ir virs satura atbilstībām. Izvēlieties citu secību kārtošanas izvēlnē.",
+    "search_tip_url": "Ielīmējiet attālu Lemmy saiti, lai to atvērtu tieši. Tikai URL filtrs atbilst precīzajam ieraksta URL."
   },
   "mk": {
-    "no_registration_application": "Овој корисник нема апликација за регистрација."
+    "no_registration_application": "Овој корисник нема апликација за регистрација.",
+    "relevance": "Релевантност",
+    "search_tip_matching": "Пребарувањето се совпаѓа со цели зборови. Секој збор мора да биде присутен, по кој било редослед. Кинескиот, јапонскиот и корејскиот текст се дели на зборови, а големината на буквите и целосната ширина се игнорираат.",
+    "search_tip_ranking": "Резултатите стандардно се подредени по релевантност, со совпаѓања во насловот над совпаѓања во содржината. Изберете друг редослед од менито за подредување.",
+    "search_tip_url": "Залепете далечен Lemmy линк за да го отворите директно. Филтерот само URL се совпаѓа со точниот URL на објавата."
   },
   "ml": {
-    "no_registration_application": "ഈ ഉപയോക്താവിന് രജിസ്ട്രേഷൻ അപേക്ഷയില്ല."
+    "no_registration_application": "ഈ ഉപയോക്താവിന് രജിസ്ട്രേഷൻ അപേക്ഷയില്ല.",
+    "relevance": "പ്രസക്തി",
+    "search_tip_matching": "തിരയൽ പൂർണ്ണ വാക്കുകളുമായി പൊരുത്തപ്പെടുന്നു. എല്ലാ വാക്കുകളും ഏതെങ്കിലും ക്രമത്തിൽ ഉണ്ടായിരിക്കണം. ചൈനീസ്, ജാപ്പനീസ്, കൊറിയൻ എഴുത്ത് വാക്കുകളായി വിഭജിക്കുന്നു, കേസും പൂർണ്ണ വീതിയും അവഗണിക്കുന്നു.",
+    "search_tip_ranking": "ഫലങ്ങൾ സ്വതവേ പ്രസക്തിയനുസരിച്ച് ക്രമീകരിച്ചിരിക്കുന്നു, തലക്കെട്ട് പൊരുത്തങ്ങൾ പ്രധാന ഭാഗത്തെ പൊരുത്തങ്ങൾക്ക് മുകളിലാണ്. ക്രമീകരണ മെനുവിൽ നിന്ന് മറ്റൊരു ക്രമം തിരഞ്ഞെടുക്കുക.",
+    "search_tip_url": "റിമോട്ട് Lemmy ലിങ്ക് ഒട്ടിച്ച് നേരിട്ട് തുറക്കുക. URL-മാത്രം ഫിൽട്ടർ പോസ്റ്റിന്റെ കൃത്യമായ URL-മായി പൊരുത്തപ്പെടുന്നു."
   },
   "mnc": {
-    "no_registration_application": "ᡝᡵᡝ ᠪᠠᡳᡨᠠᡵᠠᠰᡳ ᠪᡳᡨᡥᡝᠯᡝᠮᡝ ᠪᠠᡳᡍᠠᠨᠠᡵᠠ ᠪᡳᡨᡥᡝ ᠠᡴᡡ᠉"
+    "no_registration_application": "ᡝᡵᡝ ᠪᠠᡳᡨᠠᡵᠠᠰᡳ ᠪᡳᡨᡥᡝᠯᡝᠮᡝ ᠪᠠᡳᡍᠠᠨᠠᡵᠠ ᠪᡳᡨᡥᡝ ᠠᡴᡡ᠉",
+    "relevance": "acara",
+    "search_tip_matching": "Baicara de yooni geren gisun acanambi. Eiten gisun, ai mudan de bicibe, tucimbi. Nikan, Nippon, Solho gisun gisun de faksalambi, jai hergen i amba ajige jai šungko be dabume tuwarkū.",
+    "search_tip_ranking": "Bahara gisun an i acara be dahame ilibumbi, colo i acanaha ba beye i acanaha ci wesihun. Ilibure menu ci encu mudan sonjombi.",
+    "search_tip_url": "Goroki bade bisire Lemmy jijungge šošonggo be niruha de tob sasa neimbi. URL tomorhon seltu tob URL acanambi."
   },
   "nb_NO": {
-    "no_registration_application": "Denne brukeren har ingen registreringssøknad."
+    "no_registration_application": "Denne brukeren har ingen registreringssøknad.",
+    "relevance": "Relevans",
+    "search_tip_matching": "Søket matcher hele ord. Hvert ord må forekomme, i vilkårlig rekkefølge. Kinesisk, japansk og koreansk tekst deles inn i ord, og store/små bokstaver og full bredde ignoreres.",
+    "search_tip_ranking": "Resultatene sorteres etter relevans som standard, med tittelmatch over innholdsmatch. Velg en annen rekkefølge fra sorteringsmenyen.",
+    "search_tip_url": "Lim inn en ekstern Lemmy-lenke for å åpne den direkte. Kun URL-filteret matcher den nøyaktige URL-en til innlegget."
   },
   "nl": {
-    "no_registration_application": "Deze gebruiker heeft geen registratieaanvraag."
+    "no_registration_application": "Deze gebruiker heeft geen registratieaanvraag.",
+    "relevance": "Relevantie",
+    "search_tip_matching": "De zoekfunctie komt overeen met hele woorden. Elk woord moet aanwezig zijn, in willekeurige volgorde. Chinese, Japanse en Koreaanse tekst wordt in woorden gesplitst, en hoofdletters en volledige breedte worden genegeerd.",
+    "search_tip_ranking": "Resultaten worden standaard op relevantie gesorteerd, met titelovereenkomsten boven tekstovereenkomsten. Kies een andere volgorde in het sorteer menu.",
+    "search_tip_url": "Plak een externe Lemmy-link om deze direct te openen. Het filter alleen URL komt overeen met de exacte URL van het bericht."
   },
   "nn": {
-    "no_registration_application": "Denne brukaren har ingen registreringssøknad."
+    "no_registration_application": "Denne brukaren har ingen registreringssøknad.",
+    "relevance": "Relevans",
+    "search_tip_matching": "Søket matchar heile ord. Kvart ord må førekome, i vilkårleg rekkefølgje. Kinesisk, japansk og koreansk tekst blir delt i ord, og store/små bokstavar og full breidde blir ignorerte.",
+    "search_tip_ranking": "Resultata blir standard sorterte etter relevans, med tittelmatch over innhaldsmatch. Vel ein annan rekkefølgje i sorteringsmenyen.",
+    "search_tip_url": "Lim inn ei ekstern Lemmy-lenke for å opne ho direkte. Filteret berre URL matchar den nøyaktige URL-en til innlegget."
   },
   "oc": {
-    "no_registration_application": "Aqueste utilizaire a pas cap de candidatura d'inscripcion."
+    "no_registration_application": "Aqueste utilizaire a pas cap de candidatura d'inscripcion.",
+    "relevance": "Pertinéncia",
+    "search_tip_matching": "La recèrca correspond a de mots entièrs. Cada mot deu èsser present, dins quin que siá òrdre. Lo tèxt chinés, japonés e corean es devesit en mots, e la majuscula e la largor plena son ignoradas.",
+    "search_tip_ranking": "Los resultats son ordenats per pertinéncia per defaut, amb las correspondéncias dins lo títol abans que las dins lo còrs. Causissètz un autre òrdre dins lo menú d'ordenacion.",
+    "search_tip_url": "Pegatz un ligam Lemmy distant per lo dobrir dirèctament. Lo filtre sonque URL correspond a l'URL exacta del post."
   },
   "pl": {
-    "no_registration_application": "Ten użytkownik nie ma podania o członkostwo."
+    "no_registration_application": "Ten użytkownik nie ma podania o członkostwo.",
+    "relevance": "Trafność",
+    "search_tip_matching": "Wyszukiwanie dopasowuje całe słowa. Każde słowo musi wystąpić, w dowolnej kolejności. Tekst chiński, japoński i koreański jest dzielony na słowa, a wielkość liter i pełna szerokość są ignorowane.",
+    "search_tip_ranking": "Wyniki są domyślnie sortowane według trafności, a dopasowania w tytule są wyżej niż w treści. Wybierz inną kolejność z menu sortowania.",
+    "search_tip_url": "Wklej zdalny link Lemmy, aby otworzyć go bezpośrednio. Filtr tylko URL dopasowuje dokładny URL wpisu."
   },
   "pt": {
-    "no_registration_application": "Este utilizador não tem qualquer candidatura de registo."
+    "no_registration_application": "Este utilizador não tem qualquer candidatura de registo.",
+    "relevance": "Relevância",
+    "search_tip_matching": "A pesquisa corresponde a palavras inteiras. Todas as palavras devem aparecer, em qualquer ordem. O texto em chinês, japonês e coreano é dividido em palavras, e maiúsculas e largura completa são ignoradas.",
+    "search_tip_ranking": "Os resultados são ordenados por relevância por padrão, com correspondências no título acima das no corpo. Escolha outra ordem no menu de ordenação.",
+    "search_tip_url": "Cole um link Lemmy remoto para abri-lo diretamente. O filtro apenas de URL corresponde ao URL exato da publicação."
   },
   "pt_BR": {
-    "no_registration_application": "Este usuário não tem nenhuma solicitação de cadastro."
+    "no_registration_application": "Este usuário não tem nenhuma solicitação de cadastro.",
+    "relevance": "Relevância",
+    "search_tip_matching": "A pesquisa corresponde a palavras inteiras. Todas as palavras devem aparecer, em qualquer ordem. O texto em chinês, japonês e coreano é dividido em palavras, e maiúsculas/minúsculas e largura total são ignoradas.",
+    "search_tip_ranking": "Os resultados são ordenados por relevância por padrão, com correspondências no título acima das no corpo. Escolha outra ordem no menu de ordenação.",
+    "search_tip_url": "Cole um link Lemmy remoto para abri-lo diretamente. O filtro apenas de URL corresponde à URL exata do post."
   },
   "ro": {
-    "no_registration_application": "Acest utilizator nu are nicio cerere de înregistrare."
+    "no_registration_application": "Acest utilizator nu are nicio cerere de înregistrare.",
+    "relevance": "Relevanță",
+    "search_tip_matching": "Căutarea potrivește cuvinte întregi. Fiecare cuvânt trebuie să apară, în orice ordine. Textul chinezesc, japonez și coreean este împărțit în cuvinte, iar majusculele și lățimea completă sunt ignorate.",
+    "search_tip_ranking": "Rezultatele sunt ordonate implicit după relevanță, cu potrivirile din titlu deasupra celor din corp. Alege altă ordine din meniul de sortare.",
+    "search_tip_url": "Lipește un link Lemmy la distanță pentru a-l deschide direct. Filtrul doar URL potrivește URL-ul exact al postării."
   },
   "ru": {
-    "no_registration_application": "У этого пользователя нет заявки на регистрацию."
+    "no_registration_application": "У этого пользователя нет заявки на регистрацию.",
+    "relevance": "Релевантность",
+    "search_tip_matching": "Поиск совпадает с целыми словами. Каждое слово должно присутствовать в любом порядке. Китайский, японский и корейский текст разбивается на слова, а регистр букв и полная ширина игнорируются.",
+    "search_tip_ranking": "Результаты по умолчанию сортируются по релевантности, совпадения в заголовке выше совпадений в тексте. Выберите другой порядок в меню сортировки.",
+    "search_tip_url": "Вставьте удалённую ссылку Lemmy, чтобы открыть её напрямую. Фильтр только URL совпадает с точным URL публикации."
   },
   "sk": {
-    "no_registration_application": "Tento používateľ nemá žiadosť o registráciu."
+    "no_registration_application": "Tento používateľ nemá žiadosť o registráciu.",
+    "relevance": "Relevancia",
+    "search_tip_matching": "Vyhľadávanie zodpovedá celým slovám. Každé slovo musí byť prítomné, v ľubovoľnom poradí. Čínsky, japonský a kórejský text sa delí na slová a veľkosť písmen a plná šírka sa ignorujú.",
+    "search_tip_ranking": "Výsledky sú predvolene zoradené podľa relevancie, zhody v názve sú nad zhodami v obsahu. Vyberte iné poradie v ponuke zoradenia.",
+    "search_tip_url": "Vložte vzdialený odkaz Lemmy na priame otvorenie. Filter iba URL zodpovedá presnej URL príspevku."
   },
   "sl": {
-    "no_registration_application": "Ta uporabnik nima prijave za registracijo."
+    "no_registration_application": "Ta uporabnik nima prijave za registracijo.",
+    "relevance": "Ustreznost",
+    "search_tip_matching": "Iskanje se ujema s celimi besedami. Vsaka beseda mora biti prisotna, v poljubnem vrstnem redu. Kitajsko, japonsko in korejsko besedilo se razdeli na besede, velikost črk in polna širina pa se ne upoštevata.",
+    "search_tip_ranking": "Rezultati so privzeto razvrščeni po ustreznosti, ujemanja v naslovu so nad ujemanji v telesu. Izberite drug vrstni red v meniju za razvrščanje.",
+    "search_tip_url": "Prilepite oddaljeno povezavo Lemmy, da jo odprete neposredno. Filter samo URL se ujema s točnim URL-jem objave."
   },
   "sq": {
-    "no_registration_application": "Ky përdorues nuk ka aplikacion regjistrimi."
+    "no_registration_application": "Ky përdorues nuk ka aplikacion regjistrimi.",
+    "relevance": "Relevanca",
+    "search_tip_matching": "Kërkimi përputhet me fjalë të plota. Çdo fjalë duhet të shfaqet, në çfarëdo renditje. Teksti kinez, japonez dhe korean ndahet në fjalë, dhe madhësia e shkronjave dhe gjerësia e plotë shpërfillen.",
+    "search_tip_ranking": "Rezultatet renditen si parazgjedhje sipas relevancës, me përputhjet e titullit mbi përputhjet e trupit. Zgjidhni një renditje tjetër nga menyja e renditjes.",
+    "search_tip_url": "Ngjitni një lidhje të largët Lemmy për ta hapur drejtpërdrejt. Filtri vetëm URL përputhet me URL-në e saktë të postimit."
   },
   "sr_Latn": {
-    "no_registration_application": "Ovaj korisnik nema prijavu za registraciju."
+    "no_registration_application": "Ovaj korisnik nema prijavu za registraciju.",
+    "relevance": "Relevantnost",
+    "search_tip_matching": "Pretraga pogađa cele reči. Svaka reč mora biti prisutna, u bilo kom redosledu. Kineski, japanski i korejski tekst se deli na reči, a velika i mala slova i puna širina se zanemaruju.",
+    "search_tip_ranking": "Rezultati su podrazumevano poređani po relevantnosti, sa poklapanjima naslova iznad poklapanja sadržaja. Izaberite drugi redosled iz menija za sortiranje.",
+    "search_tip_url": "Nalepite udaljeni Lemmy link da ga otvorite direktno. Filter samo URL odgovara tačnom URL-u objave."
   },
   "sv": {
-    "no_registration_application": "Den här användaren har ingen registreringsansökan."
+    "no_registration_application": "Den här användaren har ingen registreringsansökan.",
+    "relevance": "Relevans",
+    "search_tip_matching": "Sökningen matchar hela ord. Varje ord måste förekomma, i valfri ordning. Kinesisk, japansk och koreansk text delas upp i ord, och skiftläge och full bredd ignoreras.",
+    "search_tip_ranking": "Resultaten sorteras efter relevans som standard, med titelmatchningar över innehållsmatchningar. Välj en annan ordning i sorteringsmenyn.",
+    "search_tip_url": "Klistra in en fjärransluten Lemmy-länk för att öppna den direkt. Filtret endast URL matchar inläggets exakta URL."
   },
   "ta": {
-    "no_registration_application": "இந்தப் பயனருக்கு பதிவு விண்ணப்பம் இல்லை."
+    "no_registration_application": "இந்தப் பயனருக்கு பதிவு விண்ணப்பம் இல்லை.",
+    "relevance": "பொருத்தம்",
+    "search_tip_matching": "தேடல் முழு சொற்களுடன் பொருந்துகிறது. ஒவ்வொரு சொல்லும் எந்த வரிசையிலும் இருக்க வேண்டும். சீன, ஜப்பானிய, கொரிய உரை சொற்களாகப் பிரிக்கப்படுகிறது, எழுத்து வகை மற்றும் முழு அகலம் புறக்கணிக்கப்படுகிறது.",
+    "search_tip_ranking": "முடிவுகள் இயல்பாக பொருத்தத்தின் அடிப்படையில் வரிசைப்படுத்தப்படுகின்றன, தலைப்பு பொருத்தங்கள் உடல் பொருத்தங்களுக்கு மேலே உள்ளன. வரிசைப்படுத்தல் பட்டியலிலிருந்து வேறு வரிசையைத் தேர்ந்தெடுக்கவும்.",
+    "search_tip_url": "ரிமோட் Lemmy இணைப்பை ஒட்டி நேரடியாகத் திறக்கவும். URL-மட்டும் வடிகட்டி இடுகையின் துல்லியமான URL-உடன் பொருந்துகிறது."
   },
   "th": {
-    "no_registration_application": "ผู้ใช้นี้ไม่มีใบสมัครลงทะเบียน"
+    "no_registration_application": "ผู้ใช้นี้ไม่มีใบสมัครลงทะเบียน",
+    "relevance": "ความเกี่ยวข้อง",
+    "search_tip_matching": "การค้นหาตรงกับคำเต็ม ทุกคำต้องปรากฏในลำดับใดก็ได้ ข้อความจีน ญี่ปุ่น และเกาหลีจะถูกแบ่งเป็นคำ และไม่สนใจตัวพิมพ์เล็กใหญ่และความกว้างเต็ม",
+    "search_tip_ranking": "ผลลัพธ์เรียงตามความเกี่ยวข้องโดยค่าเริ่มต้น โดยคำตรงกันในชื่อเรื่องอยู่เหนือคำตรงกันในเนื้อหา เลือกลำดับอื่นได้จากเมนูเรียงลำดับ",
+    "search_tip_url": "วางลิงก์ Lemmy ระยะไกลเพื่อเปิดโดยตรง ตัวกรองเฉพาะ URL จะตรงกับ URL ของโพสต์อย่างแม่นยำ"
   },
   "tr": {
-    "no_registration_application": "Bu kullanıcının kayıt başvurusu yok."
+    "no_registration_application": "Bu kullanıcının kayıt başvurusu yok.",
+    "relevance": "Alaka",
+    "search_tip_matching": "Arama tam kelimelerle eşleşir. Her kelime herhangi bir sırada bulunmalıdır. Çince, Japonca ve Korece metin kelimelere bölünür, büyük/küçük harf ve tam genişlik dikkate alınmaz.",
+    "search_tip_ranking": "Sonuçlar varsayılan olarak alakaya göre sıralanır, başlık eşleşmeleri gövde eşleşmelerinin üzerindedir. Sıralama menüsünden başka bir sıra seçin.",
+    "search_tip_url": "Uzak bir Lemmy bağlantısını doğrudan açmak için yapıştırın. Yalnızca URL filtresi gönderinin tam URL'siyle eşleşir."
   },
   "uk": {
-    "no_registration_application": "У цього користувача немає заявки на реєстрацію."
+    "no_registration_application": "У цього користувача немає заявки на реєстрацію.",
+    "relevance": "Релевантність",
+    "search_tip_matching": "Пошук збігається з цілими словами. Кожне слово має бути присутнім у будь-якому порядку. Китайський, японський і корейський текст розбивається на слова, а регістр літер і повна ширина ігноруються.",
+    "search_tip_ranking": "Результати за замовчуванням сортуються за релевантністю, збіги в заголовку вище за збіги в тексті. Виберіть інший порядок у меню сортування.",
+    "search_tip_url": "Вставте віддалене посилання Lemmy, щоб відкрити його напряму. Фільтр лише URL збігається з точною URL-адресою публікації."
   },
   "vi": {
-    "no_registration_application": "Người dùng này không có yêu cầu đăng ký."
+    "no_registration_application": "Người dùng này không có yêu cầu đăng ký.",
+    "relevance": "Độ liên quan",
+    "search_tip_matching": "Tìm kiếm khớp toàn bộ từ. Mọi từ phải xuất hiện, theo bất kỳ thứ tự nào. Văn bản tiếng Trung, tiếng Nhật và tiếng Hàn được tách thành từ, và không phân biệt chữ hoa chữ thường và độ rộng đầy đủ.",
+    "search_tip_ranking": "Kết quả mặc định được sắp xếp theo độ liên quan, khớp tiêu đề đứng trên khớp nội dung. Chọn thứ tự khác từ menu sắp xếp.",
+    "search_tip_url": "Dán liên kết Lemmy từ xa để mở trực tiếp. Bộ lọc chỉ URL khớp với URL chính xác của bài đăng."
   }
 }

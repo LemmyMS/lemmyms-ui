@@ -6,7 +6,6 @@ import type {
   PostSortType,
   CommunitySortType,
   CommentSortType,
-  SearchType,
   MultiCommunitySortType,
   LocalUserView,
 } from "lemmy-js-client";
@@ -16,6 +15,7 @@ import { loadCurrentUser, loadNavigationCurrentUser } from "./session";
 import { loadSharedSite } from "./site";
 import { durationSeconds } from "./timeRange";
 import { listCommunityInvitations } from "./communityInvitations";
+import { normalizeSearchType, resolveSearchSort } from "./search";
 
 const commentTreeMaxDepth = 8;
 
@@ -443,17 +443,24 @@ export async function loadSearch(route: RouteLocationNormalized) {
   const searchTerm = queryString(route, "q", "");
   const communityId = Number(route.query.communityId) || undefined;
   const creatorId = Number(route.query.creatorId) || undefined;
+  const type = normalizeSearchType(route.query.type);
+  const sort = resolveSearchSort(type, route.query.sort);
+  const timeRangeSeconds = durationSeconds(queryString(route, "time", "0days"));
   const [response, selectedCommunity, selectedCreator] = await Promise.all([
     searchTerm
       ? dataOf(
           lemmyApi.search({
             search_term: searchTerm,
-            type_: queryString(route, "type", "all") as SearchType,
+            type_: type,
             listing_type: queryString(
               route,
               "listingType",
               "all",
             ) as ListingType,
+            ...(sort === "relevance" ? {} : { sort }),
+            ...(timeRangeSeconds > 0
+              ? { time_range_seconds: timeRangeSeconds }
+              : {}),
             title_only: route.query.titleOnly === "true",
             post_url_only: route.query.postUrlOnly === "true",
             community_id: communityId,

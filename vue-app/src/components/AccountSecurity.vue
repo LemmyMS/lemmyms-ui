@@ -46,8 +46,19 @@
         }}</a>
         <code v-if="totpUrl" class="secret">{{ totpUrl }}</code>
         <var-input
+          v-model="oldPassword"
+          type="password"
+          :hint="false"
+          :aria-label="t('old_password', { defaultValue: 'Old password' })"
+          :placeholder="t('old_password', { defaultValue: 'Old password' })"
+          autocomplete="current-password"
+        />
+        <var-input
           v-model="totpCode"
           :hint="false"
+          :aria-label="
+            t('totp_2fa_token', { defaultValue: 'Authenticator code' })
+          "
           :placeholder="
             t('totp_2fa_token', { defaultValue: 'Authenticator code' })
           "
@@ -156,6 +167,7 @@ const router = useRouter();
 const totpEnabled = ref(props.user.local_user_view.local_user.totp_2fa_enabled);
 const totpUrl = ref("");
 const totpCode = ref("");
+const oldPassword = ref("");
 const deletePassword = ref("");
 const deleteContent = ref(false);
 const busy = ref(false);
@@ -185,6 +197,7 @@ async function saveTotp() {
   error.value = "";
   try {
     const result = await lemmyApi.editTotp({
+      old_password: oldPassword.value,
       totp_token: totpCode.value.trim(),
       enabled: !totpEnabled.value,
     });
@@ -193,6 +206,7 @@ async function saveTotp() {
     updateCurrentUserSettings({ totp_2fa_enabled: result.data.enabled });
     totpUrl.value = "";
     totpCode.value = "";
+    oldPassword.value = "";
     notice.value = t("saved", { defaultValue: "Security settings updated." });
   } catch (cause) {
     error.value =

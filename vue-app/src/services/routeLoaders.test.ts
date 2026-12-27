@@ -420,13 +420,15 @@ describe("route data loaders", () => {
     );
     await loadSearch(
       route(
-        "/search?q=remote%20object&type=posts&listingType=local&titleOnly=true&postUrlOnly=true&communityId=8&creatorId=13&cursor=cursor-7",
+        "/search?q=remote%20object&type=posts&listingType=local&titleOnly=true&postUrlOnly=true&communityId=8&creatorId=13&cursor=cursor-7&sort=top&time=1days",
       ),
     );
     expect(search).toHaveBeenCalledWith({
       search_term: "remote object",
       type_: "posts",
       listing_type: "local",
+      sort: "top",
+      time_range_seconds: 86400,
       title_only: true,
       post_url_only: true,
       community_id: 8,
@@ -434,6 +436,46 @@ describe("route data loaders", () => {
       page_cursor: "cursor-7",
       limit: 20,
     });
+  });
+
+  it("omits the default sort and zero time range from the search request", async () => {
+    const search = vi.spyOn(lemmyApi, "search").mockResolvedValue(
+      success({
+        posts: [],
+        comments: [],
+        communities: [],
+        persons: [],
+        multi_communities: [],
+      }),
+    );
+    await loadSearch(route("/search?q=hello&time=0days"));
+    expect(search).toHaveBeenCalledWith(
+      expect.objectContaining({
+        search_term: "hello",
+        type_: "all",
+        listing_type: "all",
+        limit: 20,
+      }),
+    );
+    const form = search.mock.calls[0][0];
+    expect(form).not.toHaveProperty("sort");
+    expect(form).not.toHaveProperty("time_range_seconds");
+  });
+
+  it("drops a sort that the selected result type does not support", async () => {
+    const search = vi.spyOn(lemmyApi, "search").mockResolvedValue(
+      success({
+        posts: [],
+        comments: [],
+        communities: [],
+        persons: [],
+        multi_communities: [],
+      }),
+    );
+    await loadSearch(route("/search?q=hello&type=users&sort=top&time=2hours"));
+    const form = search.mock.calls[0][0];
+    expect(form).not.toHaveProperty("sort");
+    expect(form).toHaveProperty("time_range_seconds", 7200);
   });
 
   it("does not call search before a query is submitted", async () => {
