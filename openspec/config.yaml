@@ -1,5 +1,8 @@
 schema: spec-driven
 
+context: |
+  Translation keys added to local-translations.json must be translated for every language key present in the file (all 62, matching lemmy-translations/frontend), then regenerated with node generate_translations.js.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
